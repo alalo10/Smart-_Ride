@@ -1,0 +1,38 @@
+# Variables con contraseñas: nunca se suben (solo .env.example)
+.env
+*.env
+!.env.example
+
+# Backend: Java / Maven / Spring Boot
+backend/target/
+*.class
+*.log
+HELP.md
+
+# Editores
+.metadata/
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# App móvil: Flutter / Dart
+app-movil/.dart_tool/
+app-movil/build/
+app-movil/.flutter-plugins*
+app-movil/android/local.properties
+
+# Web: Node
+web-admin/node_modules/
+web-admin/dist/
+
+# Datos locales: nunca fotos ni bases reales
+fotos/
+data/
+pgdata/
+
+# Sistema
+.DS_Store
+Thumbs.db
