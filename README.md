@@ -1,5 +1,5 @@
 # Documentos
-- [Informe de Registro de tema](FormularioRegistroTema.md)
+- [Informe de Registro de tema](docs/FormularioRegistroTema.md)
 
 Plan de Trabajo:
 https://docs.google.com/document/d/1kVjTzTau2wVJ9p86t8CMtI3uWEDKpJ89XUnEWSA47Zo/edit?usp=sharing
