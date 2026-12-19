@@ -24,8 +24,8 @@ CREATE TABLE usuario (
     debe_cambiar_password       BOOLEAN      NOT NULL DEFAULT FALSE,
     tipo_documento              VARCHAR(10),
     documento                   VARCHAR(20)  UNIQUE,
-    nombres                     VARCHAR(80),
-    apellidos                   VARCHAR(80),
+    nombres                     VARCHAR(80)  NOT NULL,
+    apellidos                   VARCHAR(80)  NOT NULL,
     genero                      VARCHAR(20),
     fecha_nacimiento            DATE,
     celular                     VARCHAR(15),
@@ -53,17 +53,17 @@ CREATE TABLE usuario (
         (rol = 'ESTUDIANTE' AND codigo_estudiantil IS NOT NULL AND nombre_usuario IS NULL)
         OR (rol <> 'ESTUDIANTE' AND nombre_usuario IS NOT NULL AND codigo_estudiantil IS NULL)
     ),
-    -- Vigilantes y administradores se crean ya completos, con nombre y contraseña temporal.
+    -- Vigilantes y administradores se crean ya completos, con contraseña temporal.
     CONSTRAINT ck_usuario_personal_completo CHECK (
-        rol = 'ESTUDIANTE'
-        OR (estado_perfil = 'COMPLETO' AND nombres IS NOT NULL AND apellidos IS NOT NULL
-            AND password_hash IS NOT NULL)
+        rol = 'ESTUDIANTE' OR (estado_perfil = 'COMPLETO' AND password_hash IS NOT NULL)
     ),
+    -- Nombres y apellidos los escribe el administrador desde el pre-registro (copiados del carné).
+    CONSTRAINT ck_usuario_nombres
+        CHECK (length(trim(nombres)) > 0 AND length(trim(apellidos)) > 0),
     -- Un estudiante solo queda COMPLETO con todos sus datos, contraseña y consentimiento.
     CONSTRAINT ck_usuario_estudiante_completo CHECK (
         rol <> 'ESTUDIANTE' OR estado_perfil <> 'COMPLETO'
-        OR (nombres IS NOT NULL AND apellidos IS NOT NULL AND tipo_documento IS NOT NULL
-            AND documento IS NOT NULL AND correo_institucional IS NOT NULL
+        OR (tipo_documento IS NOT NULL AND documento IS NOT NULL AND correo_institucional IS NOT NULL
             AND correo_verificado AND password_hash IS NOT NULL AND autoriza_tratamiento_datos)
     ),
     CONSTRAINT ck_usuario_fecha_autorizacion
