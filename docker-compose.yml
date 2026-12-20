@@ -19,5 +19,29 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    build: ./backend
+    image: smartride-backend:dev
+    container_name: smartride-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      BACKEND_PORT: "8080"
+      JWT_SECRET: ${JWT_SECRET}
+      TZ: America/Bogota
+    ports:
+      - "${BACKEND_PORT}:8080"
+    volumes:
+      - fotos:/data/fotos
+
 volumes:
   pgdata:
+  fotos:
