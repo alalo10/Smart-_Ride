@@ -56,3 +56,32 @@ Para probar la app desde un celular, la app debe apuntar a `http://<IP-del-port�
 con el celular y el portátil en la misma red Wi-Fi.
 
 El modelo de la base está en [`docs/BD_TG.drawio`](docs/BD_TG.drawio).
+
+## Valores fijos (enums) para la app y la web
+
+Varios campos solo aceptan ciertos valores. En el JSON viajan como texto, **en mayúsculas y con guion bajo, exactamente como aparecen aquí**. Si la app envía otro texto (por ejemplo `"Tarde"` o `"MAÑANA"`), el backend responde con error **400** y no guarda nada.
+
+En pantalla cada frontend puede mostrar un texto más amigable (por ejemplo `BICICLETA_ELECTRICA` → "Bicicleta eléctrica"), pero hacia el backend siempre se envía el valor original.
+
+| Campo | Valores permitidos |
+| --- | --- |
+| `rol` | `ESTUDIANTE`, `VIGILANTE`, `ADMINISTRADOR` |
+| `estadoPerfil` | `PRE_REGISTRADO`, `COMPLETO` |
+| `tipoDocumento` | `CC`, `TI`, `CE`, `PPT`, `PASAPORTE` |
+| `genero` | `MASCULINO`, `FEMENINO`, `OTRO`, `NO_INFORMA` |
+| `estado` (etiqueta NFC) | `DISPONIBLE`, `ASIGNADA`, `EN_ALERTA`, `INACTIVA`, `PERDIDA` |
+| `tipo` (vehículo) | `BICICLETA`, `BICICLETA_ELECTRICA`, `MONOPATIN`, `MONOPATIN_ELECTRICO`, `OTRO` |
+| `estadoRegistro` (vehículo) | `PENDIENTE`, `COMPLETO` |
+| `estadoActual` (vehículo) | `DENTRO`, `FUERA` |
+| `motivoFin` (asignación) | `CAMBIO_VEHICULO`, `ETIQUETA_PERDIDA`, `FRAUDE`, `BAJA` |
+| `jornada` | `MANANA`, `TARDE`, `NOCHE` (sin Ñ) |
+| `tipoCierre` (turno) | `CIERRE_SESION`, `AUTOMATICO` |
+| `tipoMovimiento` | `ENTRADA`, `SALIDA` |
+| `motivo` (lectura inválida) | `NO_REGISTRADA`, `SIN_ASIGNAR`, `INACTIVA`, `PERDIDA` |
+| `estadoPrestamo` | `ACTIVO`, `FINALIZADO`, `VENCIDO` |
+| `tipoDiscrepancia` (alerta) | `PERSONA`, `VEHICULO`, `PRESTAMO`, `OTRO` |
+| `gravedad` (alerta) | `LEVE`, `GRAVE` |
+| `estadoAlerta` | `ABIERTA`, `NOTIFICADA`, `RESUELTA`, `DESCARTADA` |
+| `tipo` (token) | `VERIFICAR_CORREO`, `RECUPERAR_PASSWORD` (uso interno del backend) |
+
+Las fechas viajan en formato ISO 8601 con zona horaria, por ejemplo `2026-12-22T14:30:00-05:00`.
