@@ -25,6 +25,10 @@ management:
       exposure:
         include: health
 
+smartride:
+  fotos:
+    directorio: ${FOTOS_DIR:../fotos}
+
 ---
 spring:
   config:
