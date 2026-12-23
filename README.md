@@ -85,3 +85,22 @@ En pantalla cada frontend puede mostrar un texto más amigable (por ejemplo `BIC
 | `tipo` (token) | `VERIFICAR_CORREO`, `RECUPERAR_PASSWORD` (uso interno del backend) |
 
 Las fechas viajan en formato ISO 8601 con zona horaria, por ejemplo `2026-12-22T14:30:00-05:00`.
+
+## Documentación de la API (Swagger)
+
+Con el proyecto levantado, la documentación de todos los endpoints está en
+<http://localhost:8080/swagger-ui.html>. Ahí se ve qué recibe y qué devuelve cada uno,
+los valores permitidos de cada enum, y se pueden probar con **Try it out**.
+
+Solo está disponible en desarrollo (perfil `dev`, el que usa `docker compose`).
+
+Endpoints disponibles por ahora:
+
+| Endpoint | Para qué |
+| --- | --- |
+| `GET /api/porterias` | Porterías activas, en orden alfabético |
+| `GET /api/lecturas/{uid}` | Lo que ve el vigilante al leer una etiqueta: vehículo, propietario, préstamo activo y alerta abierta. Si `valida` es `false`, `motivo` dice por qué |
+| `GET /api/fotos?ruta=...` | Una foto a partir de la ruta que traen las respuestas (por ejemplo `fotoPersona`) |
+
+UID de prueba: `04A10000000001` (normal), `04A10000000002` (prestada), `04A10000000003` (con alerta),
+`04A10000000004` (perdida), `04A10000000009` (sin asignar).

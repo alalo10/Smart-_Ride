@@ -29,6 +29,12 @@ smartride:
   fotos:
     directorio: ${FOTOS_DIR:../fotos}
 
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
 ---
 spring:
   config:
@@ -36,3 +42,9 @@ spring:
       on-profile: dev
   flyway:
     locations: classpath:db/migration,classpath:db/datos-prueba
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
